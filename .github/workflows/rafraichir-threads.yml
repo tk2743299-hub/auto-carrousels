@@ -1,0 +1,25 @@
+name: Rafraîchir le jeton Threads
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"   # chaque lundi vers 5h ou 6h (heure de Paris)
+
+permissions:
+  contents: read
+
+jobs:
+  rafraichir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Rafraîchir
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          GH_TOKEN: ${{ secrets.CLE_SECRETS }}
+        run: python scripts/rafraichir_threads.py
